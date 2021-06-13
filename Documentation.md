@@ -6,7 +6,7 @@
  ### JS
  ```js
 const functions = firebase.functions();
-const incrementViews = functions.httpsCallable('incrementViews');
+const incrementViews = functions.httpsCallable('incrementView');
 incrementViews({ id: 'THE_ID_OF_THE_ARTICLE' }).then((result) => {
     // Read result of the Function.
     const result = result.data.status;
@@ -21,7 +21,7 @@ public Task<String> incrementViews(String articleId) {
     data.put("id", articleId);
     
     return functions
-            .getHttpsCallable("incrementViews")
+            .getHttpsCallable("incrementView")
             .call(data)
             .continueWith(new Continuation<HttpsCallableResult, String>() {
                 @Override
@@ -36,7 +36,7 @@ public Task<String> incrementViews(String articleId) {
 ## Swift
 ```swift
 lazy var functions = Functions.functions()
-functions.httpsCallable("incrementViews").call(["id": THE_ID_OF_THE_ARTICLE ]) { (_, _) in }
+functions.httpsCallable("incrementView").call(["id": THE_ID_OF_THE_ARTICLE ]) { (_, _) in }
 ```
 
 ---
